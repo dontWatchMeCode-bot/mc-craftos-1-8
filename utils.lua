@@ -62,8 +62,10 @@ end
 -- findBlock() spins around searching
 -- for the named block next to the turtle
 function FindBlock(name)
+    local result, block
+
     for i = 1, 4 do
-        local block = turtle.inspect()
+        result, block = turtle.inspect()
         if block ~= nil and block['name'] == name then
             return true
         end
@@ -97,19 +99,15 @@ function DigUpUntilClear()
 end
 
 -- Function to refuel the turtle
-function Refuel(amount)
+function Refuel()
     if not SelectItem('minecraft:coal') then
         for i = 1, 16 do
             turtle.select(i)
-            if turtle.refuel(0) then
-                local halfStack = math.ceil(turtle.getItemCount(i) / 2)
-                turtle.refuel(halfStack)
-            end
+            turtle.refuel(999)
         end
     end
 
-    SelectItem('minecraft:coal')
-    turtle.refuel(amount)
+    turtle.refuel(999)
 end
 
 function SaveTable(tbl, file, indent)
