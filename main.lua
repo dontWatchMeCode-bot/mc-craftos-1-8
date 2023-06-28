@@ -16,7 +16,7 @@ local id, offsetFromBedrock = 0, 0
 
 local infront, infrontMeta = false, ""
 local below, belowMeta = false, ""
-local above, aboveMeta = false, ""
+local above, aboveMeta = alse, ""
 local fuelLevel = 0
 
 local travaledForwards, travaledDown = 0, 0
