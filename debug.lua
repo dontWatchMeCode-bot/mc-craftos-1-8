@@ -14,17 +14,20 @@ function ListAllItems()
     end
 end
 
-function PrintTable(tbl, indent)
-    if not indent then
-        indent = 0
-    end
-    for k, v in pairs(tbl) do
-        local formatting = string.rep("  ", indent) .. k .. ": "
-        if type(v) == "table" then
-            print(formatting)
-            PrintTable(v, indent + 1)
+function PrintTable(t, s)
+    for k, v in pairs(t) do
+        local kfmt = '["' .. tostring(k) .. '"]'
+        if type(k) ~= 'string' then
+            kfmt = '[' .. k .. ']'
+        end
+        local vfmt = '"' .. tostring(v) .. '"'
+        if type(v) == 'table' then
+            tprint(v, (s or '') .. kfmt)
         else
-            print(formatting .. tostring(v))
+            if type(v) ~= 'string' then
+                vfmt = tostring(v)
+            end
+            print(type(t) .. (s or '') .. kfmt .. ' = ' .. vfmt)
         end
     end
 end

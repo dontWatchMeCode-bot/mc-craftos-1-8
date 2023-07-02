@@ -5,11 +5,11 @@ function SelectItem(name)
     for slot = 1, 16 do
         local item = turtle.getItemDetail(slot)
 
-        if item == nil then return false end
-
-        if item['name'] == name then
-            turtle.select(slot)
-            return true
+        if not (item == nil) then
+            if item.name == name then
+                turtle.select(slot)
+                return true
+            end
         end
     end
 
@@ -45,7 +45,7 @@ function FindBlockAround(name)
         local _, block = turtle.inspect()
 
         if block == nil then return false end
-        if block['name'] == name then return true end
+        if block.name == name then return true end
 
         turtle.turnRight()
     end
@@ -122,25 +122,6 @@ function StackItems()
                 this.space = turtle.getItemSpace(i)
 
                 m[this.name] = this
-            end
-        end
-    end
-end
-
-function DropThrash()
-    local thrash = { "minecraft:stone", "minecraft:dirt", "minecraft:gravel", "minecraft:sand", "minecraft:cobblestone",
-        "minecraft:sandstone", "minecraft:bedrock", "chisel:limestone", "chisel:marble", "chisel:diorite",
-        "chisel:granite", "chisel:andesite", "harvestcraft:salt" }
-
-    for i = 1, 16 do
-        local details = turtle.getItemDetail(i)
-
-        if details then
-            for j = 1, #thrash do
-                if details.name == thrash[j] then
-                    turtle.select(i)
-                    turtle.drop()
-                end
             end
         end
     end
