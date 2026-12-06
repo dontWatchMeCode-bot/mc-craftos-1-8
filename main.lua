@@ -1,13 +1,6 @@
 ---@diagnostic disable: undefined-global
 require('utils')
 
--- discord webhook?
---local webhookUrl =
---"https://discord.com/api/webhooks/1123303578870747257/6k9m_SaXzkfhLnDiV5OuvOb_G-ul_6_MATgsFlJFSLavux5F3MbzGPE0iixIN0mICCZl"
---local message = "Hello from my turtle!"
---local postData = "content=" .. message
---http.post(webhookUrl, postData)
-
 local init = true
 
 -- settings START
